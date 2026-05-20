@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="tarjeta_credito">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="informacion_titular">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="nombre_impreso" type="xs:string"/>
+                            <xs:element name="entidad_bancaria" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="datos_seguridad">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="pan" type="xs:string"/>
+                            <xs:element name="chip_emv" type="xs:string"/>
+                            <xs:element name="contactless" type="xs:string"/>
+                            <xs:element name="cvv" type="xs:integer"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="fechas">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="emision" type="xs:string"/>
+                            <xs:element name="caducidad">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="mes" type="xs:integer"/>
+                                        <xs:element name="anyo" type="xs:integer"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="banda_magnetica">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="pista_1" type="xs:string"/>
+                            <xs:element name="pista_2" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="proveedor" type="xs:string"/>
+            <xs:attribute name="tipo" type="xs:string"/>
+            <xs:attribute name="moneda" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

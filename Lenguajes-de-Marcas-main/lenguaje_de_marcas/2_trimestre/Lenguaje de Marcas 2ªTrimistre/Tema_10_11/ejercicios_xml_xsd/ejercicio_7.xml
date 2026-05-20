@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuracion_app>
+    <informacion_general>
+        <nombre>GestorDAW 2024</nombre>
+        <version>1.0.5</version>
+        <autor>Estudiante DAW</autor>
+    </informacion_general>
+
+    <base_datos>
+        <host>localhost</host>
+        <puerto>3306</puerto>
+        <usuario>admin</usuario>
+        <password>seguro1234</password>
+        <nombre_db>db_tienda</nombre_db>
+    </base_datos>
+
+    <configuracion_usuario>
+        <tema>oscuro</tema>
+        <idioma>es</idioma>
+        <preferencias>
+            <notificaciones>activadas</notificaciones>
+            <autoguardado>si</autoguardado>
+        </preferencias>
+    </configuracion_usuario>
+    
+    <parametros_app>
+        <max_conexiones>100</max_conexiones>
+        <timeout>30</timeout>
+    </parametros_app>
+</configuracion_app>

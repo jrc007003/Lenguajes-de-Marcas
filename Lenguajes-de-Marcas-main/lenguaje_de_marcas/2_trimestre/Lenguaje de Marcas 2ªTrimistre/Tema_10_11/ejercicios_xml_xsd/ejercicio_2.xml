@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<agenda>
+    <contacto id="C1" tipo="familiar">
+        <nombre>Juan</nombre>
+        <apellidos>García Pérez</apellidos>
+        <telefono tipo="movil">600123456</telefono>
+        <email>juan.garcia@email.com</email>
+        <direccion>Calle Mayor 10, Madrid</direccion>
+    </contacto>
+
+    <contacto id="C2" tipo="trabajo">
+        <nombre>Ana</nombre>
+        <apellidos>López Sanz</apellidos>
+        <telefono tipo="trabajo">910000000</telefono>
+        <email>ana.lopez@empresa.com</email>
+        <direccion>Av. de la Constitución 5, Sevilla</direccion>
+    </contacto>
+    
+    <contacto id="C3" tipo="amigo">
+        <nombre>Carlos</nombre>
+        <apellidos>Ruiz</apellidos>
+        <telefono tipo="movil">666777888</telefono>
+        <email>carlosr@email.com</email>
+        </contacto>
+</agenda>

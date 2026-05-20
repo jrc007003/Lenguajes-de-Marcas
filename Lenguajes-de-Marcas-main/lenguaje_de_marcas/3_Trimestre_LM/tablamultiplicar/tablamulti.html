@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas de Multiplicar</title>
+    <style>
+        /* --- RESET Y ESTILOS GENERALES (Plantilla) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 { font-size: 1.4rem; font-weight: normal; }
+        footer { font-size: 0.9rem; padding: 15px 10px; }
+
+        main {
+            flex: 1;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alineado arriba para que crezca hacia abajo */
+            padding: 40px 20px;
+        }
+
+        /* --- ESTILOS DE LA TARJETA --- */
+        .tarjeta {
+            background-color: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 900px; /* Más ancha para que quepan varias columnas */
+        }
+
+        .tarjeta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .controles {
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .controles input {
+            padding: 3px 5px;
+            font-size: 1rem;
+            width: 80px;
+            margin-left: 5px;
+        }
+
+        .controles button {
+            display: block;
+            margin-top: 10px;
+            padding: 5px 15px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* --- CONTENEDOR DE LAS TABLAS --- */
+        #contenedor-tablas {
+            display: flex;
+            flex-wrap: wrap; /* Si hay muchas, saltan a la línea de abajo */
+            gap: 30px; /* Espacio horizontal entre las tablas */
+            font-family: monospace; /* Fundamental para que los números queden alineados */
+            font-size: 1.1rem;
+        }
+
+        .tabla-columna {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios JavaScript</h1>
+    </header>
+
+    <main>
+        <div class="tarjeta">
+            <h2>Generador de tablas de multiplicar</h2>
+            
+            <div class="controles">
+                <label>Número de tablas de multiplicar a generar: 
+                    <input type="number" id="numTablas" min="1" value="3">
+                </label>
+                <button onclick="generarTablas()">Calcular</button>
+            </div>
+
+            <div id="contenedor-tablas"></div>
+        </div>
+    </main>
+
+    <footer>
+        Autor: José Carlos Reina Castro
+    </footer>
+
+    <script>
+        function generarTablas() {
+            // 1. Obtener el contenedor principal y limpiarlo (por si ya había tablas generadas antes)
+            const contenedor = document.getElementById('contenedor-tablas');
+            contenedor.innerHTML = '';
+
+            // 2. Obtener y convertir a número el límite que ha introducido el usuario
+            const limite = parseInt(document.getElementById('numTablas').value);
+
+            // Validar que no se metan letras o números negativos
+            if (isNaN(limite) || limite < 1) {
+                contenedor.innerHTML = '<p style="font-family: sans-serif; color: red;">Introduce un número válido.</p>';
+                return;
+            }
+
+            // 3. Bucle externo: Itera desde la tabla del 1 hasta la tabla del 'límite' indicado
+            for (let i = 1; i <= limite; i++) {
+                
+                // Creamos un div contenedor para la columna de esta tabla específica
+                const columna = document.createElement('div');
+                columna.className = 'tabla-columna';
+
+                // 4. Bucle interno: Itera del 0 al 10 para hacer los cálculos de la tabla actual (i)
+                for (let j = 0; j <= 10; j++) {
+                    const linea = document.createElement('span');
+                    // Usamos Template Literals para formar la cadena: "1 X 0 = 0"
+                    linea.textContent = `${i} X ${j} = ${i * j}`;
+                    columna.appendChild(linea);
+                }
+
+                // Añadimos la columna completa al contenedor general del HTML
+                contenedor.appendChild(columna);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Funcional</title>
+</head>
+<body>
+    <label>Primer número: <input type="number" id="numero1"></label><br>
+    <label>Segundo número: <input type="number" id="numero2"></label><br>
+    
+    <button id="calcularBtn">Calcular</button><br>
+    
+    <div>La suma es: <span id="suma"></span></div>
+    <div>El producto es: <span id="producto"></span></div>
+    <div>El número mayor es: <span id="mayor"></span></div>
+
+    <script>
+        // Función auxiliar (Arrow Function) para obtener y convertir a número el valor de un input dado su ID
+        const getNumber = (id) => Number(document.getElementById(id).value);
+        
+        // Función auxiliar para insertar texto (resultado) dentro de un elemento HTML dado su ID

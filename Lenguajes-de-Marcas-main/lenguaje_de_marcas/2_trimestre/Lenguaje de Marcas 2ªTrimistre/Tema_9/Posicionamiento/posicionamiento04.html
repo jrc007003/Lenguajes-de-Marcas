@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posicionamiento 04</title>
+    <meta name="author" content="José Carlos Reina Castro">
+    <style>
+        /* Reset de altura al 100% como exige tu profesor (Pág. 37, 38) */
+        * {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Cabecera superior */
+        div.azul {
+            background-color: blue;
+            width: 100%;
+            height: 15%;
+        }
+
+        /* Columna izquierda */
+        div.rojo {
+            background-color: red;
+            width: 20%;
+            height: 70%;
+            float: left;
+        }
+
+        /* Columna central */
+        div.verde {
+            background-color: green;
+            width: 40%;
+            height: 70%;
+            float: left;
+        }
+
+        /* Columna derecha */
+        div.amarillo {
+            background-color: yellow;
+            width: 40%;
+            height: 70%;
+            float: left;
+        }
+
+        /* Pie de página: Usa clear para bajar (Pág. 10, 1397) */
+        div.naranja {
+            background-color: orange;
+            clear: both;
+            width: 100%;
+            height: 15%;
+        }
+
+        /* Ajuste de texto para no romper la altura */
+        h1,
+        p {
+            height: auto;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+
+<body>
+    <main>
+        <div class="azul">
+            <h1>Titulo largo en Azul</h1>
+        </div>
+
+        <div class="rojo">
+            <p>Rojo</p>
+        </div>
+
+        <div class="verde">
+            <p>Verde</p>
+        </div>
+
+        <div class="amarillo">
+            <p>Amarillo</p>
+        </div>
+
+        <div class="naranja">
+            <p>Naranja</p>
+        </div>
+    </main>
+</body>
+
+</html>

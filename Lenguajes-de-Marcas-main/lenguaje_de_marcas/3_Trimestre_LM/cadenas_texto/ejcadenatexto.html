@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadenas de Texto</title>
+    <style>
+        /* --- RESET Y ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f2f2f2;
+        }
+
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 { font-size: 1.4rem; font-weight: normal; }
+        footer { font-size: 0.9rem; padding: 15px 10px; }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        /* --- TARJETA --- */
+        .tarjeta {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- CONTROLES DE ENTRADA --- */
+        .controles {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            align-self: flex-start;
+            background-color: #0984cf;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #065e94;
+        }
+
+        /* --- RESULTADOS --- */
+        .resultados p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .resultados strong {
+            color: #2c3e50; /* Color oscuro para las etiquetas */
+        }
+
+        .valor-azul {
+            color: #0984cf; /* Color azul para los resultados (como en tu imagen) */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios JavaScript</h1>
+    </header>
+
+    <main>
+        <div class="tarjeta">
+            
+            <div class="controles">
+                <input type="text" id="inputText" placeholder="Escribe una frase aquí..." value="si se puede imaginar se puede programar">
+                <button onclick="procesarTexto()">Procesar</button>
+            </div>
+
+            <div id="resultados" class="resultados">
+                </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Autor: José Carlos Reina Castro
+    </footer>
+
+    <script>
+        function procesarTexto() {
+            // Obtener el texto del input y quitarle los espacios de los extremos con trim()
+            let texto = document.getElementById('inputText').value.trim();
+            const divResultados = document.getElementById('resultados');
+
+            if (texto === "") {
+                divResultados.innerHTML = "<p style='color: red;'>Por favor, introduce algún texto.</p>";
+                return;
+            }
+
+            // 1. Longitud (.length)
+            const longitud = texto.length;
+
+            // 2. Número de palabras (usamos .split para separar por espacios)
+            // Filtramos por palabras que no estén vacías por si hay varios espacios seguidos
+            const numPalabras = texto.split(/\s+/).filter(palabra => palabra.length > 0).length;
+
+            // 3. Mayúsculas y Minúsculas
+            const mayusculas = texto.toUpperCase();
+            const minusculas = texto.toLowerCase();
+
+            // 4. Capitalizado (Primera letra de cada palabra en mayúscula)
+            const capitalizado = texto.split(/\s+/).map(palabra => {
+                return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
+            }).join(' ');
+
+            // 5. Primer y último carácter
+            const primerCaracter = texto.charAt(0);
+            const ultimoCaracter = texto.charAt(texto.length - 1);
+
+            // 6. Concatenación
+            const concatenado = texto.concat(" JS");
+
+            // 7. Inclusión (.includes)
+            const contieneA = texto.includes("a") ? "Sí" : "No";
+
+            // 8. Reemplazar todas las "a" por "@" (.replaceAll)
+            const reemplazado = texto.replaceAll("a", "@");
+
+            // 9. Subcadena (.substring o .slice)
+            const subcadena = texto.substring(0, 5);
+
+            // Inyectar todo en el HTML
+            divResultados.innerHTML = `
+                <p><strong>Texto original:</strong> <span class="valor-azul">${texto}</span></p>
+                <p><strong>Longitud:</strong> <span class="valor-azul">${longitud}</span></p>
+                <p><strong>Número de palabras:</strong> <span class="valor-azul">${numPalabras}</span></p>
+                <p><strong>Mayúsculas:</strong> <span class="valor-azul">${mayusculas}</span></p>
+                <p><strong>Minúsculas:</strong> <span class="valor-azul">${minusculas}</span></p>
+                <p><strong>Capitalizado:</strong> <span class="valor-azul">${capitalizado}</span></p>
+                <p><strong>Primer carácter:</strong> <span class="valor-azul">${primerCaracter}</span></p>
+                <p><strong>Último carácter:</strong> <span class="valor-azul">${ultimoCaracter}</span></p>
+                <p><strong>Concatenado con " JS":</strong> <span class="valor-azul">${concatenado}</span></p>
+                <p><strong>Contiene "a":</strong> <span class="valor-azul">${contieneA}</span></p>
+                <p><strong>Reemplazar "a" por "@":</strong> <span class="valor-azul">${reemplazado}</span></p>
+                <p><strong>Subcadena (0-5):</strong> <span class="valor-azul">${subcadena}</span></p>
+            `;
+        }
+
+        // Ejecutar una vez al cargar para mostrar los resultados del texto por defecto
+        window.onload = procesarTexto;
+    </script>
+</body>
+</html>

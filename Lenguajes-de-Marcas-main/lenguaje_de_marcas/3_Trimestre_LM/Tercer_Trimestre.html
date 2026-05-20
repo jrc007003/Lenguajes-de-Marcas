@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Ejercicios JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        /* --- NUEVOS ESTILOS DEL MAIN --- */
+        main {
+            flex: 1;
+            background-color: #f2f2f2;
+            display: flex;
+            flex-wrap: wrap; /* Permite que las tarjetas salten a la línea de abajo si no caben */
+            justify-content: center; /* Centra el bloque de tarjetas horizontalmente */
+            align-content: flex-start; /* Hace que las tarjetas se coloquen arriba y no en el centro vertical */
+            gap: 20px; /* Crea un espacio uniforme de 20px entre todas las tarjetas */
+            padding: 40px 20px;
+        }
+
+        /* --- NUEVOS ESTILOS DE LA TARJETA --- */
+        .tarjeta {
+            background-color: white;
+            color: #0984cf;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            text-decoration: none; /* Quita el subrayado feo de los enlaces */
+            text-align: center;
+            width: 250px; /* Ancho fijo para que quede como una cuadrícula ordenada */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Efecto al pasar el ratón */
+        .tarjeta:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+            background-color: #0984cf; /* Invertimos colores para dar buen feedback */
+            color: white;
+        }
+
+        footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios JavaScript</h1>
+    </header>
+
+    <main>
+        <a href="./minicalculadora/minicalculadora.js" class="tarjeta">Mini Calculadora</a>
+        <a href="./calculadora/calculadora.html" class="tarjeta">Calculadora Completa</a>
+        <a href="./presupuestos_cajas/presupuestos.html" class="tarjeta">Presupuesto de Cajas</a>
+        <a href="./ej1_eventos/ejteclas.html" class="tarjeta">Eventos 1: Teclas</a>
+        <a href="./ej2_eventos/crono.html" class="tarjeta">Eventos 2: Cronómetro</a>
+        <a href="./ej3_eventos/vacaciones.html" class="tarjeta">Eventos 3: Vacaciones</a>
+        <a href="./ej4_eventos/eventos_cuadradado.html" class="tarjeta">Eventos 4: Monitor</a>
+        <a href="./demostracionStop/eventoStop.html" class="tarjeta">Stop Propagation</a>
+        <a href="./tablamultiplicar/tablamulti.html" class="tarjeta">Tabla de Multiplicar</a>
+        <a href="./ej_dom/ej1.html" class="tarjeta">Manipulación del DOM EJERCICIO 1</a>
+        <a href="./ej_dom/ej2.html" class="tarjeta">Manipulación del DOM EJERCICIO 2</a>
+        <a href="./cadenas_texto/ejcadenatexto.html" class="tarjeta">Cadenas de Texto</a>
+    </main>
+
+    <footer>
+        Autor: José Carlos Reina Castro
+    </footer>
+
+</body>
+</html>

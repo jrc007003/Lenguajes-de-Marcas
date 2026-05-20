@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contar DIVs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f2f2f2;
+        }
+
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+        }
+
+        header h1 { font-size: 1.2rem; font-weight: normal; }
+        footer { font-size: 0.9rem; }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor-cajas {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Estilo base para todos los divs que vamos a contar */
+        div {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #0984cf;
+            font-weight: bold;
+        }
+
+        /* Caja específica para mostrar los resultados */
+        #caja-resultados {
+            width: 200px;
+            height: 200px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px;
+            font-size: 0.9rem;
+            line-height: 2;
+        }
+
+        /* Cajas de ejemplo */
+        .caja-ejemplo {
+            width: 150px;
+            height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Contar DIVs en la Página</h1>
+    </header>
+
+    <main>
+        <section class="contenedor-cajas">
+            <div id="caja-resultados">Cargando resultados...</div>
+            
+            <div class="caja-ejemplo">Hola</div>
+            
+            <div class="caja-ejemplo"></div>
+            
+            <div class="caja-ejemplo"></div>
+        </section>
+    </main>
+
+    <footer>Autor</footer>
+
+    <script>
+        // 1. Selección de elementos con querySelectorAll()
+        const todosLosDivs = document.querySelectorAll('div');
+        
+        let vacios = 0;
+        let conContenido = 0;
+
+        // 2. Manipulación y recorrido con forEach()
+        todosLosDivs.forEach(div => {
+            // trim() elimina los espacios en blanco sobrantes. Si tras eso está vacío, sumamos 1 a 'vacios'
+            if (div.innerHTML.trim() === '') {
+                vacios++;
+            } else {
+                conContenido++;
+            }
+        });
+
+        // 3. Mostrar los resultados usando innerHTML
+        const cajaResultados = document.getElementById('caja-resultados');
+        cajaResultados.innerHTML = `
+            <strong style="font-size: 1.1rem;">Resultado:</strong><br>
+            <span style="color: #333;">Total de &lt;div&gt;: ${todosLosDivs.length}</span><br>
+            <span style="color: #333;">Con contenido: ${conContenido}</span><br>
+            <span style="color: #333;">Vacíos: ${vacios}</span>
+        `;
+    </script>
+</body>
+</html>

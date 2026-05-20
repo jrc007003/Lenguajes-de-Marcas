@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<estacion_meteorologica id="EST-Córdoba-01">
+    <ubicacion>
+        <ciudad>Córdoba</ciudad>
+        <latitud>37.88</latitud>
+        <longitud>-4.77</longitud>
+    </ubicacion>
+    
+    <lectura>
+        <fecha>2026-03-09</fecha>
+        <hora>14:30:00</hora>
+        <temperatura unidad="C">24.5</temperatura>
+        <humedad unidad="%">45</humedad>
+        <presion unidad="hPa">1013</presion>
+        <viento>
+            <velocidad unidad="kmh">15</velocidad>
+            <direccion>NO</direccion>
+        </viento>
+        <lluvia unidad="mm">0.0</lluvia>
+    </lectura>
+</estacion_meteorologica>

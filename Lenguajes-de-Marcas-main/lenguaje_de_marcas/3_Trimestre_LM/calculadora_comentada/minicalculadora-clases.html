@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora con Clases</title>
+</head>
+<body>
+    <label>Primer número: <input type="number" id="numero1"></label><br>
+    <label>Segundo número: <input type="number" id="numero2"></label><br>
+    <button id="calcularBtn">Calcular</button><br>
+    <div>La suma es: <span id="suma"></span></div>
+    <div>El producto es: <span id="producto"></span></div>
+    <div>El número mayor es: <span id="mayor"></span></div>
+
+    <script>
+        // Define una clase llamada "Calculadora". Funciona como un molde o plantilla para crear objetos.
+        class Calculadora {
+            
+            // El método 'constructor' se ejecuta automáticamente cuando creamos un nuevo objeto de esta clase.
+            // Recibe los IDs de los elementos HTML como parámetros para saber dónde buscar y escribir.
+            constructor(numero1Id, numero2Id, sumaId, productoId, mayorId) {
+                // Busca los elementos en el HTML y los guarda como propiedades del objeto usando 'this' (este objeto)
+                this.numero1Input = document.getElementById(numero1Id);
+                this.numero2Input = document.getElementById(numero2Id);
+                this.sumaOutput = document.getElementById(sumaId);
+                this.productoOutput = document.getElementById(productoId);
+                this.mayorOutput = document.getElementById(mayorId);
+            }
+            
+            // Método auxiliar para extraer el valor de un input y convertirlo directamente a número
+            obtenerNumero(input) {
+                return Number(input.value);
+            }
+            
+            // Método que coordina la acción principal de la calculadora
+            calcular() {
+                // Usa el método 'obtenerNumero' para leer los valores de los inputs guardados en el constructor
+                const numero1 = this.obtenerNumero(this.numero1Input);
+                const numero2 = this.obtenerNumero(this.numero2Input);
+                
+                // Llama al método encargado de procesar y mostrar los datos
+                this.mostrarResultados(numero1, numero2);
+            }
+            
+            // Método encargado de realizar las operaciones matemáticas y actualizar el DOM (el HTML)
+            mostrarResultados(numero1, numero2) {
+                // Realiza los cálculos y asigna el resultado directamente al texto de las etiquetas HTML de salida
+                this.sumaOutput.textContent = numero1 + numero2;
+                this.productoOutput.textContent = numero1 * numero2;
+                
+                // Usa el operador ternario y Math.max para determinar el número mayor de forma rápida
+                this.mayorOutput.textContent = numero1 === numero2 ? "Los números son iguales" : Math.max(numero1, numero2);
+            }
+        }
+        
+        // Crea una "instancia" (un objeto real) a partir de la clase Calculadora. 
+        // Le pasamos los IDs exactos que están en nuestro HTML para que el constructor los enlace.
+        const calculadora = new Calculadora("numero1", "numero2", "suma", "producto", "mayor");
+        
+        // Selecciona el botón y le añade un escuchador de eventos. 
+        // Al hacer clic, ejecuta el método 'calcular()' de nuestro objeto 'calculadora'.
+        document.getElementById("calcularBtn").addEventListener("click", () => calculadora.calcular());
+    </script>
+</body>
+</html>

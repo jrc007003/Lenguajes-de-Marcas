@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posicionamiento 03</title>
+    <meta name="author" content="José Carlos Reina Castro">
+    <style>
+        /* Reset de altura para ocupar toda la pantalla como en los apuntes */
+        * {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* La caja roja es la columna lateral izquierda */
+        div.rojo {
+            background-color: red;
+            width: 20%;
+            height: 100%;
+            float: left;
+            /* Flota a la izquierda para dejar sitio al resto (Pág. 11) */
+        }
+
+        /* Las demás cajas se apilan a la derecha */
+        div.azul {
+            background-color: blue;
+            width: 100%;
+            height: 20%;
+            float: right;
+        }
+
+        div.verde {
+            background-color: green;
+            width: 80%;
+            height: 50%;
+            float: right;
+        }
+
+        div.amarillo {
+            background-color: yellow;
+            width: 80%;
+            height: 50%;
+            float: right;
+        }
+
+        /* Títulos y párrafos para que no hereden el 100% de altura */
+        h1,
+        p {
+            height: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="azul">
+            <h1>Titulo largo en Azul</h1>
+        </div>
+
+        <div class="rojo">
+            <p>Rojo</p>
+        </div>
+
+        <div class="verde">
+            <p>Verde</p>
+        </div>
+
+        <div class="amarillo">
+            <p>Amarillo</p>
+        </div>
+    </main>
+</body>
+
+</html>

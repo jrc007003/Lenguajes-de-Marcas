@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción XML</title>
+    <meta name="author" content="José Carlos Reina Castro">
+    <style>
+
+        :root {
+            --primary-color: #005f73;
+            --secondary-color: #0a9396;
+            --bg-color: #f0f4f8;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        main {
+            flex: 1;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.2s ease;
+        }
+
+        section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            list-style-position: inside;
+            margin-left: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--primary-color);
+        }
+
+        .ejercicios-link {
+            border-left-color: #e9c46a;
+            background-color: #fff9e6;
+        }
+
+        .lista-enlaces {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+        }
+
+        .boton-ejercicio {
+            text-decoration: none;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .boton-ejercicio:hover {
+            background-color: var(--secondary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #264653;
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Resumen de XML</h1>
+        <p>XML (Extensible Markup Language) es un metalenguaje estricto diseñado para el almacenamiento y transporte de
+            datos, fundamental para la interoperabilidad entre sistemas.
+        </p>
+        <a href="./index.html">Atrás</a>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. ¿Qué es XML?</h2>
+            <p>XML proviene de SGML y es un estándar del W3C. A diferencia de HTML, XML no tiene etiquetas predefinidas;
+                es un <strong>metalenguaje</strong> que permite definir nuestras propias etiquetas para estructurar la
+                información.</p>
+        </section>
+
+        <section>
+            <h2>2. Diferencias con HTML</h2>
+            <ul>
+                <li><strong>Propósito:</strong> HTML muestra datos (presentación), XML transporta y almacena datos
+                    (estructura).</li>
+                <li><strong>Sintaxis:</strong> XML es "Case-sensitive" (distingue mayúsculas/minúsculas) y mucho más
+                    estricto.</li>
+                <li><strong>Espacios:</strong> XML preserva los espacios en blanco, mientras que HTML los colapsa.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Documento "Bien Formado"</h2>
+            <p>Para que un XML sea procesable, debe cumplir reglas estrictas:</p>
+            <ul>
+                <li>Debe tener un <strong>Prólogo XML</strong> al inicio (<code>&lt;?xml version="1.0"...?&gt;</code>).
+                </li>
+                <li>Debe existir un único <strong>elemento raíz</strong> que englobe a todos los demás.</li>
+                <li>Todas las etiquetas deben cerrarse obligatoriamente.</li>
+                <li>Los elementos deben estar correctamente anidados (no pueden cruzarse).</li>
+                <li>Los valores de los atributos siempre deben ir entre comillas.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Validación de Esquemas</h2>
+            <p>Un XML es "Válido" si, además de estar bien formado, cumple con una estructura definida en:</p>
+            <ul>
+                <li><strong>DTD (Document Type Definition):</strong> Define la estructura básica y el vocabulario
+                    permitido.</li>
+                <li><strong>XSD (XML Schema):</strong> Más potente, escrito en sintaxis XML, permite definir tipos de
+                    datos precisos.</li>
+            </ul>
+        </section>
+
+        <section class="ejercicios-link" id="ejercicios">
+            <h2>Ejercicios del Tema 10</h2>
+            <p>Acceso directo a las prácticas realizadas en esta unidad:</p>
+            <br>
+            <ul class="lista-enlaces">
+                <li><a href="./ejercicios_xml_xsd/ejercicio_6_factura.xml" class="boton-ejercicio">Ejercicio Factura</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_1.xml" class="boton-ejercicio">Ejercicio 1 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_2.xml" class="boton-ejercicio">Ejercicio 2 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_3.xml" class="boton-ejercicio">Ejercicio 3 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_4.xml" class="boton-ejercicio">Ejercicio 4 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_5.xml" class="boton-ejercicio">Ejercicio 5 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_6.xml" class="boton-ejercicio">Ejercicio 6 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_7.xml" class="boton-ejercicio">Ejercicio 7 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_8.xml" class="boton-ejercicio">Ejercicio 8 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_9.xml" class="boton-ejercicio">Ejercicio 9 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_10.xml" class="boton-ejercicio">Ejercicio 10 XML</a></li>    
+                <li><a href="./ejercicios_xml_xsd/ejercicio_11.xml" class="boton-ejercicio">Ejercicio 11 XML</a></li>
+                <li><a href="./ejercicios_xml_xsd/ejercicio_12.xml" class="boton-ejercicio">Ejercicio 12 XML</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Realizado por: <strong>José Carlos Reina Castro</strong></p>
+        <p>Trabajo de clase - Lenguajes de Marcas - MEDAC</p>
+    </footer>
+</body>
+
+</html>

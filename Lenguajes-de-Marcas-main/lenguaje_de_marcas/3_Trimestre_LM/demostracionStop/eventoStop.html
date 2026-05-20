@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos JavaScript</title>
+    <style>
+        /* --- RESET Y ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- CABECERA Y PIE --- */
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 { font-size: 1.4rem; font-weight: normal; }
+        footer { font-size: 0.9rem; padding: 15px 10px; }
+
+        /* --- ÁREA PRINCIPAL --- */
+        main {
+            flex: 1;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- TARJETA BLANCA --- */
+        .tarjeta {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .tarjeta h3 {
+            color: #0984cf;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- ZONA STOP PROPAGATION --- */
+        .caja-padre {
+            background-color: #e1f5fe; /* Azul muy clarito */
+            border: 2px solid #29b6f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: #0277bd;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* --- BOTONES Y ENLACES --- */
+        button {
+            background-color: #0984cf;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: background-color 0.2s;
+        }
+
+        button:hover { background-color: #065e94; }
+
+        .separador {
+            border: 0;
+            height: 1px;
+            background-color: #ddd;
+            margin: 25px 0;
+        }
+
+        a {
+            color: #0984cf;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        /* --- PANTALLA DE RESULTADOS --- */
+        .resultados {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #0984cf;
+            font-weight: bold;
+            min-height: 40px; /* Evita que la tarjeta salte al vaciar el texto */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios JavaScript</h1>
+    </header>
+
+    <main>
+        <div class="tarjeta">
+            
+            <h3>Demostración de <code>stopPropagation()</code></h3>
+            <div id="zonaPadre" class="caja-padre">
+                Padre
+                <button id="btnHijo1">Hijo 1 (con stopPropagation)</button>
+                <button id="btnHijo2">Hijo 2 (sin stopPropagation)</button>
+            </div>
+
+            <hr class="separador">
+
+            <h3>Demostración de <code>preventDefault()</code></h3>
+            <button id="btnActivarEnlace">Desactivar/activar Enlace</button>
+            <br>
+            <a href="https://www.w3schools.com" id="enlaceW3" target="_blank">Ir a W3Schools</a>
+
+            <hr class="separador">
+
+            <div id="pantallaSalida" class="resultados">
+                Interactúa con los botones para ver los resultados aquí.
+            </div>
+
+        </div>
+    </main>
+
+    <footer>Autor</footer>
+
+    <script>
+        // --- SELECCIÓN DE ELEMENTOS DOM ---
+        const zonaPadre = document.getElementById('zonaPadre');
+        const btnHijo1 = document.getElementById('btnHijo1');
+        const btnHijo2 = document.getElementById('btnHijo2');
+        
+        const btnActivarEnlace = document.getElementById('btnActivarEnlace');
+        const enlaceW3 = document.getElementById('enlaceW3');
+        
+        const pantallaSalida = document.getElementById('pantallaSalida');
+
+        // Variable para controlar si el enlace está activo o no (empieza activado)
+        let enlaceActivo = true;
+
+        // Función auxiliar para imprimir tanto en consola como en pantalla
+        function registrarEvento(mensaje) {
+            console.log(mensaje);
+            pantallaSalida.innerHTML = mensaje; // Usamos innerHTML por si queremos meter saltos de línea (<br>)
+        }
+
+        // --- LÓGICA DE stopPropagation() ---
+
+        // 1. Evento en el PADRE
+        zonaPadre.addEventListener('click', () => {
+            registrarEvento('Clic en <strong>PADRE</strong>');
+        });
+
+        // 2. Evento en el HIJO 1 (CON stopPropagation)
+        btnHijo1.addEventListener('click', (evento) => {
+            evento.stopPropagation(); // ¡Detiene la propagación (burbujeo)!
+            registrarEvento('Clic en <strong>HIJO 1</strong> (con stopPropagation)<br><span style="color:#666; font-size:0.8rem;">El evento NO llega al padre</span>');
+        });
+
+        // 3. Evento en el HIJO 2 (SIN stopPropagation)
+        btnHijo2.addEventListener('click', (evento) => {
+            // Como no tiene stopPropagation, el evento subirá al padre inmediatamente después.
+            // Para que se vean los dos mensajes en pantalla, los juntamos en este caso específico.
+            registrarEvento('Clic en <strong>HIJO 2</strong> (sin stopPropagation)<br>⬇️<br>Clic en <strong>PADRE</strong>');
+            console.log("Clic en HIJO 2 (sin stopPropagation)"); // Log extra para la consola
+        });
+
+
+        // --- LÓGICA DE preventDefault() ---
+
+        // Botón para alternar el estado del enlace
+        btnActivarEnlace.addEventListener('click', () => {
+            enlaceActivo = !enlaceActivo; // Invierte el valor (true a false, o false a true)
+            
+            if(enlaceActivo) {
+                registrarEvento('El enlace ahora está <strong>ACTIVADO</strong>');
+                enlaceW3.style.color = '#0984cf'; // Volvemos a ponerlo azul
+                enlaceW3.style.textDecoration = 'none';
+            } else {
+                registrarEvento('El enlace ahora está <strong>DESACTIVADO</strong>');
+                enlaceW3.style.color = 'grey'; // Lo ponemos gris para dar feedback visual
+                enlaceW3.style.textDecoration = 'line-through';
+            }
+        });
+
+        // Evento clic en el enlace
+        enlaceW3.addEventListener('click', (evento) => {
+            if (!enlaceActivo) {
+                evento.preventDefault(); // ¡Evita que el navegador abra la URL!
+                registrarEvento('Navegación bloqueada por <strong>preventDefault()</strong>');
+            } else {
+                registrarEvento('Navegando a W3Schools...');
+            }
+        });
+    </script>
+</body>
+</html>

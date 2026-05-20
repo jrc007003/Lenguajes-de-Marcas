@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Eventos</title>
+    <style>
+        /* --- RESET Y ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #0984cf;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* --- ESTRUCTURA PRINCIPAL --- */
+        main {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 20px;
+            overflow: hidden; /* Evita scroll en el body, lo delegamos al registro */
+        }
+
+        /* --- PANEL IZQUIERDO (Interacción) --- */
+        .panel-izquierdo {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            position: relative; /* Para poder colocar el círculo libremente si quisiéramos */
+        }
+
+        .zona-interaccion {
+            flex: 1;
+            border: 2px dashed #0984cf;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent;
+            color: #0984cf;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-limpiar {
+            background-color: #0984cf;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            align-self: flex-start;
+            font-weight: bold;
+        }
+
+        .btn-limpiar:hover {
+            background-color: #065e94;
+        }
+
+        /* El círculo rojo arrastrable */
+        .circulo {
+            width: 80px;
+            height: 80px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 60px;
+            left: 60%;
+            cursor: grab;
+            z-index: 10;
+        }
+
+        .circulo:active {
+            cursor: grabbing;
+        }
+
+        /* --- PANEL DERECHO (Registro / Log) --- */
+        .panel-derecho {
+            flex: 1.2;
+            background-color: #f8fcfd;
+            border-left: 2px solid #ccc;
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-derecho h3 {
+            color: #0984cf;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .registro-lista {
+            list-style: none;
+            overflow-y: auto; /* Scroll vertical para el historial */
+            flex: 1;
+            font-size: 0.85rem;
+            padding-right: 5px;
+        }
+
+        .registro-lista li {
+            margin-bottom: 5px;
+            padding: 2px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Colores para los distintos tipos de eventos */
+        .tipo-info { color: #0984cf; }     /* Azul */
+        .tipo-success { color: #28a745; }  /* Verde */
+        .tipo-error { color: #dc3545; }    /* Rojo */
+        
+        .tiempo {
+            color: #666;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <header>Monitor de Eventos</header>
+
+    <main>
+        <div class="panel-izquierdo" id="contenedor-izquierdo">
+            <div id="zona" class="zona-interaccion">
+                Interactúa aquí
+            </div>
+            <button id="btnLimpiar" class="btn-limpiar">Limpiar Historial</button>
+            
+            <div id="circulo" class="circulo" draggable="true"></div>
+        </div>
+
+        <div class="panel-derecho">
+            <h3>Registro:</h3>
+            <ul id="registro" class="registro-lista"></ul>
+        </div>
+    </main>
+
+    <script>
+        // --- 1. SELECCIÓN DE ELEMENTOS DOM ---
+        const zona = document.getElementById('zona');
+        const circulo = document.getElementById('circulo');
+        const btnLimpiar = document.getElementById('btnLimpiar');
+        const registro = document.getElementById('registro');
+
+        // --- 2. FUNCIÓN PARA AÑADIR AL REGISTRO ---
+        function agregarLog(mensaje, tipoStr) {
+            // Obtener la hora actual en formato [HH:MM:SS]
+            const ahora = new Date();
+            const horas = ahora.getHours().toString().padStart(2, '0');
+            const minutos = ahora.getMinutes().toString().padStart(2, '0');
+            const segundos = ahora.getSeconds().toString().padStart(2, '0');
+            const tiempoFormateado = `[${horas}:${minutos}:${segundos}]`;
+
+            // Elegir icono y clase CSS según el tipo de evento
+            let icono = 'ℹ️';
+            let claseColor = 'tipo-info';
+            
+            if (tipoStr === 'success') {
+                icono = '👍';
+                claseColor = 'tipo-success';
+            } else if (tipoStr === 'error') {
+                icono = '👎';
+                claseColor = 'tipo-error';
+            }
+
+            // Crear el elemento de la lista
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${icono}</span> <span class="tiempo">${tiempoFormateado}</span> <span class="${claseColor}">${mensaje}</span>`;
+            
+            // Añadirlo a la lista y hacer scroll hasta abajo automáticamente
+            registro.appendChild(li);
+            registro.scrollTop = registro.scrollHeight;
+        }
+
+        // --- 3. EVENTOS DE VENTANA Y DOCUMENTO GLOBALES ---
+        window.addEventListener('load', () => agregarLog('La página se ha recargado', 'info'));
+        window.addEventListener('resize', () => agregarLog('La ventana ha cambiado de tamaño', 'info'));
+        window.addEventListener('blur', () => agregarLog('Se ha abandonado la ventana', 'error'));
+        window.addEventListener('focus', () => agregarLog('Se ha vuelto a la ventana', 'success'));
+
+        // Clics globales (fuera del div específico)
+        document.addEventListener('click', () => agregarLog('Click fuera del div (botón izquierdo)', 'error'));
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault(); // Evita que salga el menú contextual del navegador
+            agregarLog('Click derecho fuera del div', 'error');
+        });
+
+        // Evitar que el clic en el botón de limpiar active el "clic fuera del div" global
+        btnLimpiar.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            registro.innerHTML = ''; // Limpia todo el HTML de la lista
+            agregarLog('Historial limpiado', 'info');
+        });
+
+        // --- 4. EVENTOS DE LA ZONA DE INTERACCIÓN ESPECÍFICA ---
+        zona.addEventListener('mouseenter', () => agregarLog('El cursor entró en el div', 'info'));
+        zona.addEventListener('mouseleave', () => agregarLog('El cursor salió del div', 'info'));
+        
+        zona.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita que se dispare el click del 'document'
+            agregarLog('Click dentro del div', 'success');
+        });
+        
+        zona.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            agregarLog('Click derecho dentro del div', 'success');
+        });
+
+        // --- 5. LÓGICA DE ARRASTRAR Y SOLTAR (DRAG & DROP) ---
+        
+        // Al empezar a arrastrar el círculo
+        circulo.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', 'circulo_arrastrado');
+            agregarLog('El círculo está siendo arrastrado', 'info');
+        });
+
+        // Necesitamos permitir el drop globalmente y en la zona (prevent default)
+        document.addEventListener('dragover', (e) => e.preventDefault());
+        zona.addEventListener('dragover', (e) => e.preventDefault());
+
+        // Soltar en cualquier lugar de la pantalla (que no sea la zona)
+        document.addEventListener('drop', (e) => {
+            e.preventDefault();
+            agregarLog('El círculo fue soltado fuera del div de interacción', 'error');
+        });
+
+        // Soltar ESTRICTAMENTE dentro de la zona punteada
+        zona.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation(); // Fundamental para que no se dispare el evento 'drop' del document
+            agregarLog('El círculo fue soltado dentro del div de interacción', 'success');
+        });
+
+    </script>
+</body>
+</html>

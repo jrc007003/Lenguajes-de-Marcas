@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="documento_identidad">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="datos_identificativos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="numero_dni" type="xs:string"/>
+                            <xs:element name="letra_nif" type="xs:string"/>
+                            <xs:element name="can" type="xs:string"/>
+                            <xs:element name="fecha_validez" type="xs:string"/>
+                            <xs:element name="numero_soporte" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="datos_filiacion">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="apellidos">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="primer_apellido" type="xs:string"/>
+                                        <xs:element name="segundo_apellido" type="xs:string"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="nombre" type="xs:string"/>
+                            <xs:element name="sexo" type="xs:string"/>
+                            <xs:element name="nacionalidad" type="xs:string"/>
+                            <xs:element name="fecha_nacimiento" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="datos_adicionales">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="lugar_nacimiento" type="xs:string"/>
+                            <xs:element name="provincia_nacimiento" type="xs:string"/>
+                            <xs:element name="nombre_padres">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="padre" type="xs:string"/>
+                                        <xs:element name="madre" type="xs:string"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="domicilio">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="via" type="xs:string"/>
+                                        <xs:element name="numero" type="xs:string"/>
+                                        <xs:element name="piso" type="xs:string"/>
+                                        <xs:element name="localidad" type="xs:string"/>
+                                        <xs:element name="provincia" type="xs:string"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="equipo_expedicion" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="zona_ocr">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="linea_1" type="xs:string"/>
+                            <xs:element name="linea_2" type="xs:string"/>
+                            <xs:element name="linea_3" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="tipo" type="xs:string"/>
+            <xs:attribute name="pais" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

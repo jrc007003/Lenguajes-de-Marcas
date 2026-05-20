@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maquetación</title>
+    <meta name="author" content="José Carlos Reina Castro">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4ece4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header,
+        footer {
+            background-color: #e0d6cd;
+            border: 1px solid #7a6e67;
+            text-align: center;
+            padding: 15px;
+            margin: 5px;
+        }
+
+        .contenedor-principal {
+            display: flex;
+            flex: 1;
+            gap: 5px;
+            padding: 0 5px;
+        }
+
+        .menu,
+        .derecha {
+            background-color: #e0d6cd;
+            border: 1px solid #7a6e67;
+            padding: 10px;
+        }
+
+        .menu {
+            width: 150px;
+        }
+
+        .derecha {
+            width: 200px;
+        }
+
+        /* Lista de menú */
+        .menu ul {
+            list-style: none;
+        }
+
+        .menu li {
+            background-color: #49a74d;
+            border: 1px solid #186006;
+            margin-bottom: 5px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .area-principal {
+            flex: 1;
+            background-color: #e0d6cd;
+            border: 1px solid #7a6e67;
+            padding: 20px;
+        }
+
+        .area-principal h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .grid-noticias {
+            display: flex;
+            flex-wrap: wrap;
+            /* Permite que las noticias bajen de línea (Pág. 21) */
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .noticia {
+            background-color: #25b205;
+            border: 1px solid #013610;
+            padding: 40px 20px;
+            text-align: center;
+            flex: 1 1 calc(33.33% - 15px);
+            min-width: 200px;
+        }
+
+        .publi {
+            background-color: #49a74d;
+            border: 1px solid #186006;
+            height: 80px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media screen and (max-width: 900px) {
+            .noticia {
+                flex: 1 1 calc(50% - 15px);
+            }
+        }
+
+        @media screen and (max-width: 650px) {
+            .contenedor-principal {
+                flex-direction: column;
+            }
+
+            .menu,
+            .derecha,
+            .area-principal {
+                width: 100%;
+            }
+
+            .noticia {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Ejemplo de mi Tienda de Pesca</h1>
+        <a href="../index.html">Atrás</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <nav class="menu">
+            <ul>
+                <li>Accesorios Black Bass</li>
+                <li>Accesorios Carpa</li>
+                <li>Cañas</li>
+                <li>Carretes</li>
+                <li>Hilos</li>
+                <li>Patos y Accesorios</li>
+                <li>Peces Artificiales</li>
+                <li>Plomos</li>
+                <li>Pesca Mar</li>
+            </ul>
+        </nav>
+
+        <main class="area-principal">
+            <h2>Nuestras Marcas</h2>
+            <div class="grid-noticias">
+                <article class="noticia">Rapala</article>
+                <article class="noticia">Zoom</article>
+                <article class="noticia">Yum</article>
+                <article class="noticia">Deeps</article>
+                <article class="noticia">Iberican Lures</article>
+            </div>
+        </main>
+
+        <aside class="derecha">
+            <h3>Especies Especializadas</h3>
+            <div class="publi">Black Bass</div>
+            <div class="publi">Lucio</div>
+            <div class="publi">Carpas</div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>José Carlos Reina Castro</p>
+    </footer>
+</body>
+
+</html>

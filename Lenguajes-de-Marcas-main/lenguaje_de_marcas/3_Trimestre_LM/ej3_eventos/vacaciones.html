@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destino Vacacional</title>
+    <style>
+        /* --- RESET Y ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 { font-size: 1.2rem; font-weight: normal; }
+        footer { font-size: 0.9rem; padding: 15px 10px; }
+
+        main {
+            flex: 1;
+            background-color: #f2f2f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        /* --- MENSAJE CENTRAL --- */
+        h2 {
+            color: #0984cf;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- ZONA INICIAL DEL UNICORNIO --- */
+        .zona-inicio {
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* --- EL UNICORNIO --- */
+        .unicornio {
+            font-size: 4rem; /* Tamaño grande para el emoji */
+            cursor: grab; /* Cursor de arrastrar */
+            user-select: none;
+            transition: opacity 0.2s;
+        }
+
+        .unicornio:active {
+            cursor: grabbing;
+        }
+
+        /* Efecto de brillo temporal pedido en el ejercicio */
+        .brillo {
+            animation: resplandor 1s ease-out;
+        }
+
+        @keyframes resplandor {
+            0% { filter: drop-shadow(0 0 0px transparent); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 25px #ffd700); transform: scale(1.3); } /* Brillo dorado y aumento de tamaño */
+            100% { filter: drop-shadow(0 0 0px transparent); transform: scale(1); }
+        }
+
+        /* --- ZONAS DE DESTINO (DROP ZONES) --- */
+        .contenedor-destinos {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .destino {
+            width: 150px;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px solid #0984cf;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Esto asegura que el unicornio se ponga en el centro */
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* Fondos simulados para cada destino */
+        .destino[data-nombre="playa"] { background: linear-gradient(to bottom, #87CEEB 50%, #F4A460 50%); }
+        .destino[data-nombre="lago"] { background: linear-gradient(to bottom, #A9DFBF 40%, #5DADE2 60%); }
+        .destino[data-nombre="bosque"] { background: linear-gradient(to bottom, #82E0AA 30%, #229954 70%); }
+        .destino[data-nombre="ciudad"] { background: linear-gradient(to bottom, #D7BDE2 40%, #99A3A4 60%); }
+
+        /* Nombres decorativos dentro de la tarjeta */
+        .destino::before {
+            content: attr(data-nombre);
+            position: absolute;
+            top: 10px;
+            background: rgba(255,255,255,0.8);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #333;
+            text-transform: capitalize;
+        }
+
+        .destino.drag-over {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #0984cf;
+            border-width: 4px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Destino Vacacional</h1>
+    </header>
+
+    <main>
+        <h2 id="mensaje">Me voy de vacaciones...</h2>
+
+        <div class="zona-inicio" id="zonaInicio">
+            <div id="unicornio" class="unicornio" draggable="true">🦄</div>
+        </div>
+
+        <div class="contenedor-destinos">
+            <div class="destino" data-nombre="playa"></div>
+            <div class="destino" data-nombre="lago"></div>
+            <div class="destino" data-nombre="bosque"></div>
+            <div class="destino" data-nombre="ciudad"></div>
+        </div>
+    </main>
+
+    <footer>
+        Autor:José Carlos Reina Castro
+    </footer>
+
+    <script>
+        // Seleccionamos los elementos del DOM
+        const unicornio = document.getElementById('unicornio');
+        const destinos = document.querySelectorAll('.destino');
+        const mensaje = document.getElementById('mensaje');
+
+        // --- EVENTOS DEL ELEMENTO ARRASTRABLE (UNICORNIO) ---
+
+        // Cuando empieza a arrastrarse (dragstart)
+        unicornio.addEventListener('dragstart', (e) => {
+            // Guardamos el ID del elemento que estamos moviendo
+            e.dataTransfer.setData('text/plain', e.target.id);
+            // Efecto visual: hacemos que se vea un poco transparente mientras se mueve
+            setTimeout(() => {
+                e.target.style.opacity = '0.5';
+            }, 0);
+        });
+
+        // Cuando terminamos de arrastrarlo (ya sea soltándolo o cancelando)
+        unicornio.addEventListener('dragend', (e) => {
+            e.target.style.opacity = '1';
+        });
+
+        // --- EVENTOS DE LAS ZONAS DE DESTINO (DROP ZONES) ---
+
+        destinos.forEach(destino => {
+            // dragover: Permite que el destino acepte el elemento
+            destino.addEventListener('dragover', (e) => {
+                e.preventDefault(); // Obligatorio en JS para permitir el "drop"
+                destino.classList.add('drag-over'); // Añadimos clase para efecto visual
+            });
+
+            // dragleave: Quitamos el efecto visual si salimos de la zona sin soltar
+            destino.addEventListener('dragleave', () => {
+                destino.classList.remove('drag-over');
+            });
+
+            // drop: Cuando finalmente soltamos el unicornio
+            destino.addEventListener('drop', (e) => {
+                e.preventDefault();
+                destino.classList.remove('drag-over');
+
+                // 1. Movemos el unicornio al nuevo contenedor
+                destino.appendChild(unicornio);
+
+                // 2. Actualizamos el mensaje leyendo el atributo "data-nombre"
+                const lugar = destino.getAttribute('data-nombre');
+                // Ajustamos gramática ("a la playa", "al lago", etc.)
+                const preposicion = (lugar === 'lago' || lugar === 'bosque') ? 'al' : 'a la';
+                mensaje.textContent = `¡Me voy de vacaciones ${preposicion} ${lugar}!`;
+
+                // 3. Aplicamos el efecto de "brillo"
+                unicornio.classList.remove('brillo'); // Lo quitamos por si ya lo tenía de antes
+                void unicornio.offsetWidth; // Truco de JS para forzar a que la animación se reinicie
+                unicornio.classList.add('brillo'); // Lo volvemos a poner para que brille
+            });
+        });
+    </script>
+</body>
+</html>

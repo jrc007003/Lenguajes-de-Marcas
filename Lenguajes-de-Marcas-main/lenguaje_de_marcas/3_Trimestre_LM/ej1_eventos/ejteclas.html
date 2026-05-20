@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Teclas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 { font-size: 1.4rem; font-weight: normal; }
+        footer { font-size: 0.9rem; padding: 15px 10px; }
+
+        main {
+            flex: 1;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estilo de la caja punteada */
+        .caja-tecla {
+            width: 150px;
+            height: 150px;
+            background-color: white;
+            border: 2px dashed #0984cf; /* Borde punteado/discontinuo */
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            color: #0984cf;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios JavaScript</h1>
+    </header>
+
+    <main>
+        <div id="caja" class="caja-tecla"></div>
+    </main>
+
+    <footer>
+        Autor:José Carlos Reina Castro
+    </footer>
+
+    <script>
+        const caja = document.getElementById('caja');
+
+        // Evento cuando se presiona una tecla
+        document.addEventListener('keydown', (event) => {
+            // Verificamos que la tecla sea una letra (incluye la ñ)
+            if (/^[a-zA-ZñÑ]$/.test(event.key)) {
+                caja.textContent = event.key.toUpperCase();
+            }
+        });
+
+        // Evento cuando se suelta la tecla
+        document.addEventListener('keyup', () => {
+            caja.textContent = ''; // Vaciamos la caja
+        });
+    </script>
+</body>
+</html>

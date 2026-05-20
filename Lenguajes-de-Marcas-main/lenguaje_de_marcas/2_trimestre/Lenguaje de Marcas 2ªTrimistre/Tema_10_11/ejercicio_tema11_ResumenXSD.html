@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación XSD</title>
+    <meta name="author" content="José Carlos Reina Castro">
+    <style>
+        :root {
+            --color-principal: #2a9d8f;
+            --color-secundario: #264653;
+            --color-fondo: #f8f9fa;
+            --color-texto: #2b2d42;
+            --color-tarjeta: #ffffff;
+            --borde-radio: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--color-principal);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        section {
+            background-color: var(--color-tarjeta);
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: var(--borde-radio);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid var(--color-principal);
+        }
+
+        h2 {
+            color: var(--color-secundario);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--color-principal);
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .seccion-enlaces {
+            background-color: #e9f5f5;
+            border-left-color: #e76f51;
+        }
+
+        .botones-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background-color: var(--color-principal);
+        }
+
+        footer {
+            background-color: var(--color-secundario);
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Resumen de XML Schema</h1>
+        <p>La validación con XML Schema (XSD) es fundamental porque permite establecer reglas estrictas para compartir
+            información de forma segura y estructurada.
+        </p>
+        <a href="./index.html">Atrás</a>
+        
+    </header>
+
+    <main>
+        <section>
+            <h2>1. ¿Qué es XML Schema (XSD)?</h2>
+            <p>Es un lenguaje basado en XML utilizado para definir la estructura y las reglas de validación de un
+                documento XML. Su extensión es .xsd .</p>
+            <h3>Diferencias con DTD:</h3>
+            <ul>
+                <li>Mejora las capacidades del DTD.</li>
+                <li>Está escrito en sintaxis XML (a diferencia de la sintaxis propia de DTD).</li>
+                <li>Permite definir tipos de datos más precisos.</li>
+                <li>Usa espacios de nombres (Namespaces).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Estructura y Elementos</h2>
+            <p>El propósito del esquema es definir qué elementos y atributos pueden aparecer, su orden y cantidad. La
+                raíz siempre es &lt;xs:schema&gt;.</p>
+            <ul>
+                <li><strong>Elementos Simples:</strong> No contienen otros elementos ni atributos, solo texto. Se
+                    definen con &lt;xs:element&gt; .</li>
+                <li><strong>Elementos Complejos:</strong> Agrupan otros elementos o tienen atributos. Se definen con
+                    &lt;xs:complexType&gt; y suelen usar &lt;xs:sequence&gt; para ordenar a
+                    sus hijos.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Tipos de Datos</h2>
+            <p>XSD permite un control estricto del contenido mediante tipos predefinidos:</p>
+            <ul>
+                <li><strong>Cadena:</strong> xs:string </li>
+                <li><strong>Numéricos:</strong> xs:integer , xs:decimal , xs:float .
+                </li>
+                <li><strong>Fechas:</strong> xs:date (YYYY-MM-DD), xs:dateTime .</li>
+                <li><strong>Lógicos:</strong> xs:boolean (true/false).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Restricciones y Personalización</h2>
+            <p>Podemos limitar los valores permitidos (Facetas) dentro de un &lt;xs:restriction&gt; :</p>
+            <ul>
+                <li><strong>Rango numérico:</strong> minInclusive , maxInclusive .</li>
+                <li><strong>Longitud:</strong> length , minLength , maxLength .</li>
+                <li><strong>Patrones:</strong> Uso de expresiones regulares con pattern .</li>
+                <li><strong>Enumeraciones:</strong> Lista de valores fijos permitidos con enumeration .</li>
+            </ul>
+        </section>
+
+        <section class="seccion-enlaces">
+            <h2>Ejercicios del Tema 11</h2>
+            <p>Acceso a los archivos de validación XSD hechos en el tema 10.</p>
+            <div class="botones-container">
+                <a href="./ejercicios_xml_xsd/ejercicio_1.xsd" class="boton">Ejercicio 1 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_2.xsd" class="boton">Ejercicio 2 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_3.xsd" class="boton">Ejercicio 3 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_4.xsd" class="boton">Ejercicio 4 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_5.xsd" class="boton">Ejercicio 5 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_6_factura.xsd" class="boton">Ejercicio 6 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_7.xsd" class="boton">Ejercicio 7 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_8.xsd" class="boton">Ejercicio 8 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_9.xsd" class="boton">Ejercicio 9 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_10.xsd" class="boton">Ejercicio 10 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_11.xsd" class="boton">Ejercicio 11 XSD</a>
+                <a href="./ejercicios_xml_xsd/ejercicio_12.xsd" class="boton">Ejercicio 12 XSD</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Realizado por: <strong>José Carlos Reina Castro</strong></p>
+        <p>Trabajo de clase - Ejercicios tema 11</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tarjeta_credito proveedor="Visa" tipo="Credito" moneda="EUR">
+    
+    <informacion_titular>
+        <nombre_impreso>JUAN GARCIA LOPEZ</nombre_impreso>
+        <entidad_bancaria>Banco Santander</entidad_bancaria>
+    </informacion_titular>
+
+    <datos_seguridad>
+        <pan>4548 1234 5678 9010</pan>
+        <chip_emv>presente</chip_emv>
+        <contactless>si</contactless>
+        <cvv>123</cvv> 
+    </datos_seguridad>
+
+    <fechas>
+        <emision>01/23</emision>
+        <caducidad>
+            <mes>12</mes>
+            <anyo>28</anyo>
+        </caducidad>
+    </fechas>
+
+    <banda_magnetica>
+        <pista_1>Activa</pista_1>
+        <pista_2>Activa</pista_2>
+    </banda_magnetica>
+
+</tarjeta_credito>

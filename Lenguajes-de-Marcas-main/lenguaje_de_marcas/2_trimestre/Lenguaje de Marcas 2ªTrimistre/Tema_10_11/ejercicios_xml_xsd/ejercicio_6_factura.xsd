@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="factura">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="datos_emisor" type="infoEmpresa"/>
+                <xs:element name="datos_cliente" type="infoEmpresa"/>
+                <xs:element name="detalle_factura">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="linea" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="descripcion" type="xs:string"/>
+                                        <xs:element name="cantidad" type="xs:integer"/>
+                                        <xs:element name="oferta" minOccurs="0">
+                                            <xs:complexType/> 
+                                        </xs:element>
+                                        <xs:element name="pvp" type="xs:decimal"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="codigo" type="xs:string" use="required"/>
+                                    <xs:attribute name="tipo" use="optional">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Libro"/>
+                                                <xs:enumeration value="DVD"/>
+                                                <xs:enumeration value="Varios"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="numero" type="xs:string" use="required"/>
+            <xs:attribute name="fecha" type="xs:date" use="required"/>
+            <xs:attribute name="importe" type="xs:decimal" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="infoEmpresa">
+        <xs:sequence>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="cif" type="xs:string"/>
+            <xs:element name="telefono" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

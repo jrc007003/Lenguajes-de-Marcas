@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tienda_online>
+    <categoria nombre="Electrónica">
+        <producto id="E001" stock="50">
+            <nombre>Iphone 16</nombre>
+            <descripcion>Teléfono 5G con pantalla OLED de 6 pulgadas.</descripcion>
+            <precio moneda="EUR">799.99</precio>
+            <caracteristicas>
+                <color>Negro</color>
+                <almacenamiento>128GB</almacenamiento>
+            </caracteristicas>
+        </producto>
+    </categoria>
+
+    <categoria nombre="Ropa">
+        <producto id="R023" stock="100">
+            <nombre>Sudadera DAW</nombre>
+            <descripcion>Sudadera con capucha.</descripcion>
+            <precio moneda="EUR">25.50</precio>
+            <caracteristicas>
+                <talla>L</talla>
+                <color>Gris</color>
+                <material>Algodón</material>
+            </caracteristicas>
+        </producto>
+    </categoria>
+</tienda_online>

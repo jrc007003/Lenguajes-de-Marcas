@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño 12 Columnas </title>
+    <meta name="author" content="José Carlos Reina Castro">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            padding: 40px;
+            background-color: white;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 5px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            grid-column: span 12;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 12px;
+            color: #444;
+            line-height: 1.4;
+        }
+        .caja {
+            background-color: #a3c1e0;
+            color: black;
+            text-align: center;
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .num {
+            background: none;
+            padding: 10px 0;
+            font-size: 16px;
+        }
+        .mitad {
+            grid-column: span 6;
+        }
+
+        .tercio {
+            grid-column: span 4;
+        }
+
+        .cuarto {
+            grid-column: span 3;
+        }
+
+        .sexto {
+            grid-column: span 2;
+        }
+
+        .uno {
+            grid-column: span 1;
+        }
+        .espacio {
+            grid-column: span 12;
+            height: 20px;
+        }
+        .vacia {
+            background: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid-container">
+
+        <header>
+            <h1>Diseño en 12 columnas</h1>
+            <p>Realizado por José Carlos Reina Castro.</p>
+            <a href="../index.html">Atrás</a>
+        </header>
+
+        <div class="caja num">1</div>
+        <div class="caja num">2</div>
+        <div class="caja num">3</div>
+        <div class="caja num">4</div>
+        <div class="caja num">5</div>
+        <div class="caja num">6</div>
+        <div class="caja num">7</div>
+        <div class="caja num">8</div>
+        <div class="caja num">9</div>
+        <div class="caja num">10</div>
+        <div class="caja num">11</div>
+        <div class="caja num">12</div>
+
+        <div class="caja mitad">Mitad</div>
+        <div class="caja mitad">Mitad</div>
+
+        <div class="caja tercio">Tercio</div>
+        <div class="caja tercio">Tercio</div>
+        <div class="caja tercio">Tercio</div>
+
+        <div class="caja cuarto">Cuarto</div>
+        <div class="caja cuarto">Cuarto</div>
+        <div class="caja cuarto">Cuarto</div>
+        <div class="caja cuarto">Cuarto</div>
+
+        <div class="caja sexto">Sexto</div>
+        <div class="caja sexto">Sexto</div>
+        <div class="caja sexto">Sexto</div>
+        <div class="caja sexto">Sexto</div>
+        <div class="caja sexto">Sexto</div>
+        <div class="caja sexto">Sexto</div>
+
+        <div class="espacio"></div>
+
+        <div class="caja vacia sexto"></div>
+        <div class="caja sexto"></div>
+        <div class="caja vacia uno"></div>
+        <div class="caja sexto"></div>
+        <div class="caja vacia uno"></div>
+        <div class="caja sexto"></div>
+        <div class="caja vacia sexto"></div>
+
+        <div class="caja vacia uno"></div>
+        <div class="caja sexto"></div>
+        <div class="caja vacia uno"></div>
+        <div class="caja cuarto"></div>
+        <div class="caja uno"></div>
+        <div class="caja vacia uno"></div>
+        <div class="caja sexto"></div>
+        <div class="caja vacia uno"></div>
+
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+        <div class="caja uno"></div>
+
+    </div>
+</body>
+
+</html>

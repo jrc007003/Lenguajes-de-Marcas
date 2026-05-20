@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="pokedex">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pokemon">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="nombre" type="xs:string"/>
+                            <xs:element name="numeroPokedex" type="xs:integer"/>
+                            <xs:element name="imagen" type="xs:string"/>
+                            <xs:element name="descripcion" type="xs:string"/>
+                            
+                            <xs:element name="tipo">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="agua"/>
+                                        <xs:enumeration value="fuego"/>
+                                        <xs:enumeration value="tierra"/>
+                                        <xs:enumeration value="planta"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            
+                            <xs:element name="genero" type="xs:string"/>
+                            
+                            <xs:element name="estado">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="habilidades">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="habilidad" maxOccurs="unbounded" type="xs:string"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        
+                                        <xs:element name="destreza">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:integer">
+                                                    <xs:minInclusive value="1"/>
+                                                    <xs:maxInclusive value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        
+                                        <xs:element name="nivel" type="xs:integer"/>
+                                        
+                                        <xs:element name="fuerza">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:integer">
+                                                    <xs:minInclusive value="1"/>
+                                                    <xs:maxInclusive value="100"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        
+                                        <xs:element name="faseEvolucion" type="xs:integer" minOccurs="0"/>
+                                        <xs:element name="puntosVida" type="xs:integer" minOccurs="0"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

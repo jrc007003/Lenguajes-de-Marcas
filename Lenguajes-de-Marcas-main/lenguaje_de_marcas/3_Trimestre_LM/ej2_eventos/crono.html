@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronómetro JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 { font-size: 1.4rem; font-weight: normal; }
+        footer { font-size: 0.9rem; padding: 15px 10px; }
+
+        main {
+            flex: 1;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor principal del cronómetro */
+        .cronometro {
+            text-align: center;
+            color: #0984cf;
+        }
+
+        /* Etiquetas (Minutos, Segundos...) */
+        .etiquetas {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .etiquetas span { width: 60px; }
+
+        /* Números del cronómetro */
+        .tiempo {
+            font-size: 3rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Botones */
+        .botones button {
+            background-color: #0984cf;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .botones button:hover {
+            background-color: #065e94;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cronómetro JavaScript</h1>
+    </header>
+
+    <main>
+        <div class="cronometro">
+            <div class="etiquetas">
+                <span>Minutos</span>
+                <span>Segundos</span>
+                <span>Milisegundos</span>
+            </div>
+            
+            <div class="tiempo">
+                <span id="minutos">00</span>
+                <span id="segundos">00</span>
+                <span id="milisegundos">000</span>
+            </div>
+
+            <div class="botones">
+                <button onclick="iniciar()">Iniciar</button>
+                <button onclick="detener()">Detener</button>
+                <button onclick="reiniciar()">Reiniciar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Autor: José Carlos Reina Castro
+    </footer>
+
+    <script>
+        // Variables de estado
+        let min = 0;
+        let seg = 0;
+        let ms = 0;
+        let intervalo; // Variable para almacenar el ID del setInterval
+        let enMarcha = false; // Controla si ya está funcionando para no duplicar intervalos
+
+        // Elementos del DOM
+        const elMin = document.getElementById('minutos');
+        const elSeg = document.getElementById('segundos');
+        const elMs = document.getElementById('milisegundos');
+
+        // Función para añadir ceros a la izquierda si el número es pequeño
+        const formatearNumero = (numero, longitud) => {
+            return numero.toString().padStart(longitud, '0');
+        };
+
+        function actualizarPantalla() {
+            elMin.textContent = formatearNumero(min, 2);
+            elSeg.textContent = formatearNumero(seg, 2);
+            elMs.textContent = formatearNumero(ms, 3);
+        }
+
+        function cronometrar() {
+            // Incrementamos de 10 en 10 milisegundos por rendimiento y exactitud
+            ms += 10;
+
+            if (ms >= 1000) {
+                ms = 0;
+                seg++;
+            }
+            if (seg >= 60) {
+                seg = 0;
+                min++;
+            }
+
+            actualizarPantalla();
+        }
+
+        function iniciar() {
+            if (!enMarcha) {
+                // Ejecuta la función cronometrar cada 10 milisegundos
+                intervalo = setInterval(cronometrar, 10);
+                enMarcha = true;
+            }
+        }
+
+        function detener() {
+            // Detiene la ejecución del intervalo
+            clearInterval(intervalo);
+            enMarcha = false;
+        }
+
+        function reiniciar() {
+            // Detiene y resetea las variables
+            detener();
+            min = 0;
+            seg = 0;
+            ms = 0;
+            actualizarPantalla();
+        }
+    </script>
+</body>
+</html>

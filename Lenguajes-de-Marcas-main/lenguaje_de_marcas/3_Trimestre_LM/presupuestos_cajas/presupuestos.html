@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuestos para Cajas</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* --- CABECERA Y PIE --- */
+        header, footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        header h1 { font-size: 1.5rem; }
+        footer { font-size: 0.9rem; }
+
+        /* --- SECCIONES PRINCIPALES --- */
+        .secciones-superiores {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .grupo-input {
+            margin-bottom: 12px;
+        }
+
+        .grupo-input label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: #555;
+        }
+
+        .grupo-input input, .grupo-input select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        /* --- BOTÓN --- */
+        button {
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        button:hover { background-color: #45a049; }
+
+        /* --- SECCIÓN DE RESULTADOS --- */
+        .resultados {
+            background-color: #e6f7ff; /* Azul claro */
+            padding: 20px;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .resultados p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Ocultar resultados inicialmente */
+        #bloque-resultados {
+            display: none; 
+        }
+
+        /* Mensaje de error */
+        #mensaje-error {
+            color: #d9534f;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <header>
+            <h1>Presupuestos para cajas</h1>
+        </header>
+
+        <div class="secciones-superiores">
+            <div class="calculo">
+                <h2>Sección de Cálculo</h2>
+                <div class="grupo-input">
+                    <label>Ancho (cm):</label>
+                    <input type="number" id="ancho" value="20">
+                </div>
+                <div class="grupo-input">
+                    <label>Alto (cm):</label>
+                    <input type="number" id="alto" value="30">
+                </div>
+                <div class="grupo-input">
+                    <label>Largo (cm):</label>
+                    <input type="number" id="largo" value="30">
+                </div>
+                <div class="grupo-input">
+                    <label>Material:</label>
+                    <select id="material">
+                        <option value="Plastico">Plástico</option>
+                        <option value="Carton">Cartón</option>
+                        <option value="Madera">Madera</option>
+                    </select>
+                </div>
+                <button onclick="calcularPresupuesto()">Calcular</button>
+                <div id="mensaje-error"></div>
+            </div>
+
+            <div class="configuracion">
+                <h2>Sección de Configuración</h2>
+                <div class="grupo-input">
+                    <label>Precio base por m²:</label>
+                    <input type="number" id="precioBase" value="1" step="0.1">
+                </div>
+                <div class="grupo-input">
+                    <label>Incremento (%) para Plástico:</label>
+                    <input type="number" id="incPlastico" value="20">
+                </div>
+                <div class="grupo-input">
+                    <label>Incremento (%) para Cartón:</label>
+                    <input type="number" id="incCarton" value="10">
+                </div>
+                <div class="grupo-input">
+                    <label>Incremento (%) para Madera:</label>
+                    <input type="number" id="incMadera" value="50">
+                </div>
+                <div class="grupo-input">
+                    <label>IVA (%):</label>
+                    <input type="number" id="iva" value="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="resultados" id="bloque-resultados">
+            <h2>Sección de Resultados</h2>
+            <p>Dimensiones de la caja: <span id="res-dimensiones"></span> cm</p>
+            <p>Volumen en cm³: <span id="res-volumen"></span></p>
+            <p>Superficie en cm²: <span id="res-superficie"></span></p>
+            <p>Material seleccionado: <span id="res-material"></span></p>
+            <br>
+            <p><strong>Precio sin IVA: <span id="res-precio-sin-iva"></span>€</strong></p>
+            <p><strong>Precio con IVA: <span id="res-precio-con-iva"></span>€</strong></p>
+        </div>
+
+        <footer>
+            Autor: José Carlos Reina Castro
+        </footer>
+    </div>
+
+    <script>
+        function calcularPresupuesto() {
+            // 1. Obtener valores de dimensiones
+            const ancho = parseFloat(document.getElementById("ancho").value);
+            const alto = parseFloat(document.getElementById("alto").value);
+            const largo = parseFloat(document.getElementById("largo").value);
+            const material = document.getElementById("material").value;
+
+            // Elementos para mostrar errores o resultados
+            const divError = document.getElementById("mensaje-error");
+            const divResultados = document.getElementById("bloque-resultados");
+
+            // Limpiar errores previos
+            divError.textContent = "";
+
+            // 2. VALIDACIONES DE LA MÁQUINA
+            if (isNaN(ancho) || isNaN(alto) || isNaN(largo)) {
+                divError.textContent = "Por favor, introduce valores numéricos válidos en las dimensiones.";
+                divResultados.style.display = "none";
+                return;
+            }
+
+            const dimensiones = [ancho, alto, largo];
+            const minDim = Math.min(...dimensiones);
+            const maxDim = Math.max(...dimensiones);
+
+            if (minDim < 5) {
+                divError.textContent = "Error: No se permite ninguna dimensión menor a 5 cm.";
+                divResultados.style.display = "none";
+                return;
+            }
+
+            if (maxDim > 100) {
+                divError.textContent = "Error: No se permite ninguna dimensión mayor a 100 cm.";
+                divResultados.style.display = "none";
+                return;
+            }
+
+            if ((maxDim / minDim) > 5) {
+                divError.textContent = "Error: La relación entre la dimensión más grande y la más pequeña no puede superar un factor de 5.";
+                divResultados.style.display = "none";
+                return;
+            }
+
+            // 3. CÁLCULOS FÍSICOS
+            // Volumen = Ancho * Alto * Largo
+            const volumen = ancho * alto * largo;
+
+            // Superficie de un prisma rectangular = 2(ab + ac + bc)
+            const superficieCm2 = 2 * ((ancho * alto) + (ancho * largo) + (alto * largo));
+            
+            // Convertir superficie a m² para calcular el precio (1 m² = 10,000 cm²)
+            const superficieM2 = superficieCm2 / 10000;
+
+            // 4. OBTENER VALORES DE CONFIGURACIÓN
+            const precioBaseM2 = parseFloat(document.getElementById("precioBase").value);
+            const ivaPorcentaje = parseFloat(document.getElementById("iva").value);
+            
+            let incrementoPorcentaje = 0;
+            if (material === "Plastico") incrementoPorcentaje = parseFloat(document.getElementById("incPlastico").value);
+            else if (material === "Carton") incrementoPorcentaje = parseFloat(document.getElementById("incCarton").value);
+            else if (material === "Madera") incrementoPorcentaje = parseFloat(document.getElementById("incMadera").value);
+
+            // 5. CÁLCULOS ECONÓMICOS
+            const costoBase = superficieM2 * precioBaseM2;
+            const costoIncremento = costoBase * (incrementoPorcentaje / 100);
+            
+            const precioSinIva = costoBase + costoIncremento;
+            const precioConIva = precioSinIva * (1 + (ivaPorcentaje / 100));
+
+            // 6. MOSTRAR RESULTADOS EN EL DOM
+            document.getElementById("res-dimensiones").textContent = `${ancho} x ${alto} x ${largo}`;
+            document.getElementById("res-volumen").textContent = volumen.toFixed(2);
+            document.getElementById("res-superficie").textContent = superficieCm2.toFixed(2);
+            
+            // Mostrar texto amigable para el material
+            let materialTexto = material;
+            if (material === "Plastico") materialTexto = "Plástico";
+            if (material === "Carton") materialTexto = "Cartón";
+            document.getElementById("res-material").textContent = materialTexto;
+
+            document.getElementById("res-precio-sin-iva").textContent = precioSinIva.toFixed(2);
+            document.getElementById("res-precio-con-iva").textContent = precioConIva.toFixed(2);
+
+            // Hacer visible la caja de resultados
+            divResultados.style.display = "block";
+        }
+    </script>
+</body>
+</html>

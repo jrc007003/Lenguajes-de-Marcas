@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posicionamiento 06</title>
+    <meta name="author" name="José Carlos Reina Castro">
+    <style>
+        /* Estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 1. Cabecera con position: sticky (Pág. 12, 42) */
+        header {
+            background-color: #0e5401;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: -webkit-sticky;
+            /* Soporte Safari */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Contenedor principal para centrar el contenido */
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        /* 2. Contenedor de imagen con position: relative (Pág. 13, 42) */
+        .contenedor-imagen {
+            position: relative;
+            width: 100%;
+            border: 2px solid #333;
+        }
+
+        .contenedor-imagen img {
+            width: 100%;
+            display: block;
+        }
+
+        /* 3. Elementos sobre la imagen con position: absolute (Pág. 13, 42) */
+        .etiqueta {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.7);
+            /* Semitransparente para legibilidad */
+            padding: 5px 10px;
+            font-weight: bold;
+            color: black;
+            border-radius: 4px;
+        }
+
+        /* Ubicaciones específicas para los textos sobre la imagen */
+        .pos-1 {
+            top: 50%;
+            left: 19%;
+        }
+
+        .pos-2 {
+            top: 40%;
+            left: 40%;
+        }
+
+        .pos-3 {
+            bottom: 30%;
+            right: 25%;
+        }
+
+        .pos-4 {
+            top: 30%;
+            right: 20%;
+        }
+
+        /* Contenido adicional para generar scroll (Pág. 42) */
+        .texto-adicional {
+            margin-top: 20px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* 4. Botón volver al inicio con position: fixed (Pág. 13, 42) */
+.boton-inicio {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #0e5401; /* Azul puro o el mismo del header #003366 */
+            color: white;
+            width: 50px; 
+            height: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            /* Eliminamos border-radius para que sea cuadrado */
+            border: none; 
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Black Bass</h1>
+    </header>
+
+    <main>
+        <div class="contenedor-imagen">
+            <img src="../black-bass.jpg" alt="Vista de Córdoba">
+
+            <div class="etiqueta pos-1">Boca</div>
+            <div class="etiqueta pos-2">Línea Lateral Sensitiva</div>
+            <div class="etiqueta pos-3">Cola</div>
+            <div class="etiqueta pos-4">Espina Dorsal</div>
+        </div>
+
+        <section class="texto-adicional">
+            Actualmente, el nombre más empleado por todo el territorio español es el de Black-bass, a veces también
+            bass, siendo ambas formas copias exactas de vocablos anglosajones. La utilización del primer término,
+            rigurosamente hablando, no es del todo exacta ya que éste se emplea en Norteamérica, de manera formal, para
+            designar al conjunto de especies y subespecies que pertenecen a este género: Micropterus Salmoides,
+            Micropterus Dolomieu, Micropterus Punctulatus, etc.
+            <br>
+            Así, la especie Micropterus salmoides, que es la existente en España, se denomina en su país de origen de
+            diversas formas, siendo las más frecuentes Largemouth Bass, Bigmouth Bass o simplemente Bass.
+            <br>
+            En cualquier caso, la difusión actual del término Black-Bass para designar en España al Micropterus
+            Salmoides es tal, que sería prácticamente imposible cambiarlo por otro más adecuado.
+            <br>
+            1.- CLASIFICACIÓN
+            <br>
+            El Black-bass de boca grande (Micropterus salmoides) es una de las 27 especies que componen la familia de
+            los Centrárquidos, que, en unión con la de los Pércidos y Morónidos, constituyen las tres familias
+            pertenecientes al orden de los Perciformes que habitan en las aguas continentales europeas; aunque en
+            realidad todos los Centrárquidos que habitan en Europa proceden de la aclimatación de especies
+            norteamericanas a finales del siglo XIX.
+            <br>
+            En la clave de las familias se los separa de los Pércidos porque, en vez de dos, tienen tres espinas en su
+            aleta anal antes de los radios blandos. A su vez, se diferencian de los Morónidos, porque éstos tienen dos
+            aletas dorsales, y en cambio los Centrárquidos sólo tienen una.
+            <br>
+            La solitaria aleta dorsal de las especies de esta familia está formada por dos partes completamente
+            diferentes. La delantera, sostenida por radios espinosos, y la posterior, que es más alta, tiene radios
+            blandos. Las escamas que cubren su cuerpo son lisas, a diferencia de los Pércidos, que las tienen muy
+            rugosas. En los opérculos hay una corta espina.
+        </section>
+
+        <a href="#" class="boton-inicio"></a>
+    </main>
+</body>
+
+</html>

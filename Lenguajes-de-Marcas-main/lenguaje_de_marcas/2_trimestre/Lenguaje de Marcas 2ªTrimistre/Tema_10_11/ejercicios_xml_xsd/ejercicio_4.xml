@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento_identidad tipo="DNIe" pais="ESP">
+
+    <datos_identificativos>
+        <numero_dni>12345678</numero_dni>
+        <letra_nif>Z</letra_nif>
+        <can>123456</can>
+        <fecha_validez>01-01-2030</fecha_validez>
+        <numero_soporte>AAA000000</numero_soporte>
+    </datos_identificativos>
+
+    <datos_filiacion>
+        <apellidos>
+            <primer_apellido>García</primer_apellido>
+            <segundo_apellido>López</segundo_apellido>
+        </apellidos>
+        <nombre>Juan</nombre>
+        <sexo>M</sexo>
+        <nacionalidad>ESP</nacionalidad>
+        <fecha_nacimiento>15-05-1990</fecha_nacimiento>
+    </datos_filiacion>
+
+    <datos_adicionales>
+        <lugar_nacimiento>Madrid</lugar_nacimiento>
+        <provincia_nacimiento>Madrid</provincia_nacimiento>
+        <nombre_padres>
+            <padre>Antonio</padre>
+            <madre>María</madre>
+        </nombre_padres>
+        <domicilio>
+            <via>Calle Mayor</via>
+            <numero>10</numero>
+            <piso>2A</piso>
+            <localidad>Córdoba</localidad>
+            <provincia>Córdoba</provincia>
+        </domicilio>
+        <equipo_expedicion>28001</equipo_expedicion>
+    </datos_adicionales>
+
+    <zona_ocr>
+        <linea_1>IDESP12345678Z&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</linea_1>
+        <linea_2>9005156M3001015ESP&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;2</linea_2>
+        <linea_3>GARCIA&lt;LOPEZ&lt;&lt;JUAN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</linea_3>
+    </zona_ocr>
+
+</documento_identidad>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<boletin_notas alumno="Juan Pérez" curso="1º DAW">
+    
+    <asignatura codigo="LM" nombre="Lenguajes de Marcas">
+        <trimestre numero="1">8.5</trimestre>
+        <trimestre numero="2">9.0</trimestre>
+        <trimestre numero="3">10.0</trimestre>
+        <nota_final>9.2</nota_final>
+    </asignatura>
+
+    <asignatura codigo="PROG" nombre="Programación">
+        <trimestre numero="1">6.0</trimestre>
+        <trimestre numero="2">7.5</trimestre>
+        <trimestre numero="3">5.0</trimestre>
+        <nota_final>6.2</nota_final>
+    </asignatura>
+
+    <asignatura codigo="ED" nombre="Entornos de Desarrollo">
+        <trimestre numero="1">9.0</trimestre>
+        <trimestre numero="2">9.0</trimestre>
+        <trimestre numero="3">8.0</trimestre>
+        <nota_final>8.7</nota_final>
+    </asignatura>
+
+</boletin_notas>

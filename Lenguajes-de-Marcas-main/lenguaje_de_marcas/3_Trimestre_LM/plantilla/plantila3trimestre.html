@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript</title>
+    <style>
+        /* Reset básico de márgenes y fuente moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Estructura flexible para asegurar que el footer se quede al fondo */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- ESTILOS DEL HEADER --- */
+        header {
+            background-color: #0984cf; /* Azul basado en la imagen */
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        /* --- ESTILOS DEL MAIN --- */
+        main {
+            flex: 1; /* Permite que el main ocupe todo el espacio central libre */
+            background-color: #f2f2f2; /* Gris claro de fondo */
+            display: flex;
+            justify-content: center; /* Centra la tarjeta horizontalmente */
+            align-items: center;     /* Centra la tarjeta verticalmente */
+            padding: 20px;
+        }
+
+        /* --- ESTILOS DE LA TARJETA (DIV) --- */
+        .tarjeta {
+            background-color: white;
+            color: #0984cf; /* Texto azul igual que el header */
+            padding: 15px 25px;
+            border-radius: 8px; /* Bordes redondeados */
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Sombra muy sutil */
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Pequeño efecto al pasar el ratón por encima (opcional pero moderno) */
+        .tarjeta:hover {
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTILOS DEL FOOTER --- */
+        footer {
+            background-color: #0984cf;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios JavaScript</h1>
+    </header>
+
+    <main>
+        <div class="tarjeta">
+            Ejercicio 1: Mini Calculadora
+        </div>
+    </main>
+
+    <footer>
+        Autor:José Carlos Reina CAstro
+    </footer>
+
+</body>
+</html>

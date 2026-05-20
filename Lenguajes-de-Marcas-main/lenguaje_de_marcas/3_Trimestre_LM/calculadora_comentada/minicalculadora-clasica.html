@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Funcional</title>
+</head>
+<body>
+    <label>Primer número: <input type="number" id="numero1"></label><br>
+    <label>Segundo número: <input type="number" id="numero2"></label><br>
+    
+    <button onclick="calcular()">Calcular</button><br>
+    
+    <div>La suma es: <span id="suma"></span></div>
+    <div>El producto es: <span id="producto"></span></div>
+    <div>El número mayor es: <span id="mayor"></span></div>
+
+    <script>
+      // Definición de la función principal que realiza los cálculos
+      function calcular() {
+        // Obtiene los valores de los inputs, los convierte a formato numérico (Number) y los guarda en constantes
+        const numero1 = Number(document.getElementById("numero1").value);
+        const numero2 = Number(document.getElementById("numero2").value);
+        
+        // Calcula la suma y la multiplicación de los valores obtenidos
+        const suma = numero1 + numero2;
+        const producto = numero1 * numero2;
+        
+        // Declara una variable para almacenar qué número es el mayor
+        let mayor;
+
+        // Estructura condicional clásica (if/else) para comparar los dos números
+        if (numero1 > numero2) {
+          // Si el primer número es más grande, se guarda en la variable 'mayor'
+          mayor = numero1;
+        } else if (numero2 > numero1) {
+          // Si el segundo número es más grande, se guarda en la variable 'mayor'
+          mayor = numero2;
+        } else {
+          // Si no se cumple ninguna de las anteriores, significa que son iguales
+          mayor = "Los números son iguales";
+        }
+
+        // Actualiza el texto visible en la página web insertando los resultados en los 'span' correspondientes
+        document.getElementById("suma").textContent = suma;
+        document.getElementById("producto").textContent = producto;
+        document.getElementById("mayor").textContent = mayor;
+      }
+    </script>
+  </body>
+</html>

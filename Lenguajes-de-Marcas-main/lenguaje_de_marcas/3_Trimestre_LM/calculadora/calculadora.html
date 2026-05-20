@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Completa</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        /* --- CONTENEDOR DE LA CALCULADORA --- */
+        .calculadora {
+            background: linear-gradient(to bottom, #d8d8d8, #a8a8a8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4), inset -2px -2px 5px rgba(0,0,0,0.2), inset 2px 2px 5px rgba(255,255,255,0.8);
+            width: 320px;
+            border: 2px solid #888;
+        }
+
+        /* --- PANTALLA --- */
+        .pantalla {
+            background-color: #b3cba1; /* Color verde típico de calculadoras antiguas */
+            color: #000;
+            font-size: 2rem;
+            text-align: right;
+            padding: 15px 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 2px solid #555;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3);
+            min-height: 70px;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+
+        /* --- GRID DE BOTONES --- */
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        /* --- ESTILO DE LOS BOTONES --- */
+        button {
+            background: linear-gradient(to bottom, #f4f4f4, #d1d1d1);
+            border: 1px solid #888;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            padding: 15px 0;
+            cursor: pointer;
+            color: #000;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+        }
+
+        button:active {
+            background: #c1c1c1;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.4);
+            transform: translateY(2px);
+        }
+
+        /* Botón de igual que ocupa dos columnas */
+        .btn-igual {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <div class="pantalla" id="display">0</div>
+        
+        <div class="botones">
+            <button onclick="clearAll()">C</button>
+            <button onclick="clearEntry()">CE</button>
+            <button onclick="chooseOperation('/')">÷</button>
+            <button onclick="chooseOperation('*')">x</button>
+            
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button onclick="chooseOperation('-')">-</button>
+            
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button onclick="chooseOperation('+')">+</button>
+            
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="inverse()">1/x</button>
+            
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+            <button onclick="squareRoot()">√</button>
+            <button onclick="square()">x²</button>
+            
+            <button onclick="toBinary()">Bin</button>
+            <button onclick="toHex()">Hex</button>
+            <button class="btn-igual" onclick="compute()">=</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables de estado de la calculadora
+        let currentOperand = '0';
+        let previousOperand = '';
+        let operation = undefined;
+        let shouldResetScreen = false;
+
+        const display = document.getElementById('display');
+
+        // Actualiza el texto en la pantalla
+        function updateDisplay() {
+            display.innerText = currentOperand;
+        }
+
+        // Añade un número o decimal a la pantalla
+        function appendNumber(number) {
+            if (shouldResetScreen) {
+                currentOperand = '';
+                shouldResetScreen = false;
+            }
+            if (number === '.' && currentOperand.includes('.')) return;
+            if (currentOperand === '0' && number !== '.') {
+                currentOperand = number;
+            } else {
+                currentOperand = currentOperand.toString() + number.toString();
+            }
+            updateDisplay();
+        }
+
+        // Elige la operación básica (+, -, *, /)
+        function chooseOperation(op) {
+            if (currentOperand === '') return;
+            if (previousOperand !== '') {
+                compute();
+            }
+            operation = op;
+            previousOperand = currentOperand;
+            currentOperand = '';
+        }
+
+        // Realiza el cálculo de la operación básica (SIN USAR EVAL)
+        function compute() {
+            let computation;
+            const prev = parseFloat(previousOperand);
+            const current = parseFloat(currentOperand);
+            
+            if (isNaN(prev) || isNaN(current)) return;
+
+            switch (operation) {
+                case '+': computation = prev + current; break;
+                case '-': computation = prev - current; break;
+                case '*': computation = prev * current; break;
+                case '/': 
+                    computation = current === 0 ? "Error" : prev / current; 
+                    break;
+                default: return;
+            }
+
+            currentOperand = computation.toString();
+            operation = undefined;
+            previousOperand = '';
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        // Borra todo (C)
+        function clearAll() {
+            currentOperand = '0';
+            previousOperand = '';
+            operation = undefined;
+            updateDisplay();
+        }
+
+        // Borra solo la entrada actual (CE)
+        function clearEntry() {
+            currentOperand = '0';
+            updateDisplay();
+        }
+
+        // --- OPERACIONES AVANZADAS ---
+
+        // Inversa (1/x)
+        function inverse() {
+            const current = parseFloat(currentOperand);
+            currentOperand = current === 0 ? "Error" : (1 / current).toString();
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        // Raíz cuadrada (√)
+        function squareRoot() {
+            const current = parseFloat(currentOperand);
+            currentOperand = current < 0 ? "Error" : Math.sqrt(current).toString();
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        // Cuadrado (x²)
+        function square() {
+            const current = parseFloat(currentOperand);
+            currentOperand = Math.pow(current, 2).toString();
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        // --- CONVERSIONES ---
+
+        // A Binario
+        function toBinary() {
+            const current = parseInt(currentOperand);
+            if (isNaN(current)) return;
+            currentOperand = current.toString(2);
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        // A Hexadecimal
+        function toHex() {
+            const current = parseInt(currentOperand);
+            if (isNaN(current)) return;
+            currentOperand = current.toString(16).toUpperCase();
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>

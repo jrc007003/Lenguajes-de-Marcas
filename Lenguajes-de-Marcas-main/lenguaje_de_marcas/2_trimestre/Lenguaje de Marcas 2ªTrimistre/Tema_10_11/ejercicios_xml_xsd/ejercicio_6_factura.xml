@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<factura>
+    
+    <cliente>
+        <nombre>Empresa Tecnológica S.L.</nombre>
+        <direccion>
+            <calle>Calle Alfaros</calle>
+            <numero>45</numero>
+            <ciudad>Córdoba</ciudad>
+            <codigopostal>14008</codigopostal>
+        </direccion>
+    </cliente>
+
+    <fecha>2023-10-27</fecha>
+
+    <items>
+        <producto codigo="P001">
+            <nombre>Monitor 24 pulgadas</nombre>
+            <cantidad>2</cantidad>
+            <precio>120.50</precio>
+        </producto>
+
+        <producto codigo="P002">
+            <nombre>Teclado Mecánico</nombre>
+            <cantidad>1</cantidad>
+            <precio>85.00</precio>
+        </producto>
+        
+        <producto codigo="P003">
+            <nombre>Ratón Inalámbrico</nombre>
+            <cantidad>5</cantidad>
+            <precio>15.00</precio>
+        </producto>
+    </items>
+
+    <total>100.00</total>
+
+</factura>

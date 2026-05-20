@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pokedex>
+    <pokemon>
+        <nombre>PokeDAW</nombre>
+        <numeroPokedex>001</numeroPokedex>
+        <imagen>img/pokedaw.png</imagen>
+        <descripcion>Pokémon legendario experto en código XML y validación de esquemas.</descripcion>
+        
+        <tipo>fuego</tipo> 
+        <genero>M</genero>
+
+        <estado>
+            <habilidades>
+                <habilidad>Compilación Rápida</habilidad>
+                <habilidad>Validación Estricta</habilidad>
+            </habilidades>
+            
+            <destreza>9</destreza> 
+            
+            <nivel>50</nivel>
+            
+            <fuerza>85</fuerza>
+            
+            <faseEvolucion>2</faseEvolucion>
+            <puntosVida>150</puntosVida>
+        </estado>
+    </pokemon>
+</pokedex>
